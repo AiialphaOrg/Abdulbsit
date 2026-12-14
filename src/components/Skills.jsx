@@ -31,20 +31,50 @@ export default function Skills({ data }) {
   ];
 
   return (
-    <section id="skills" className="relative py-20 sm:py-28 px-4 sm:px-8 border-b border-white/10 bg-black w-full max-w-full overflow-hidden">
+    <section id="skills" className="relative py-20 sm:py-28 px-4 sm:px-8 bg-[#121212] w-full max-w-full overflow-hidden">
       <div className="max-w-5xl mx-auto w-full">
-        {/* Section Heading & Handwritten Sticky Note - Scaled down & refined */}
+        {/* Section Heading & Monochrome Handwritten Note */}
         <div className="relative text-center mb-12 sm:mb-16">
-          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold font-display text-white uppercase tracking-tight leading-[1.1] text-center max-w-full mx-auto">
+          <h2 className="jr-display text-white text-center max-w-full mx-auto">
             <span className="block whitespace-normal sm:whitespace-nowrap">THINGS I KEEP</span>
             <span className="block whitespace-normal sm:whitespace-nowrap">GETTING HIRED FOR.</span>
           </h2>
 
-          {/* Signature Rotated Handwritten Sticky Note */}
-          <div className="inline-block sm:absolute -top-3 right-2 md:right-4 mt-3 sm:mt-0 transform -rotate-6 sm:-rotate-12 bg-yellow-200 text-yellow-950 font-bold px-3 sm:px-4 py-1 sm:py-1.5 rounded-sm shadow-xl border border-yellow-300 pointer-events-none select-none z-10">
-            <span className="jr-handwritten text-sm sm:text-lg block leading-none">
-              Yes, I do all of them! 🎬
+          {/* Monochrome Handwritten Annotation + Draw-In Curved Arrow */}
+          <div className="inline-flex flex-col items-center sm:items-end sm:absolute sm:top-2 sm:right-2 md:right-6 mt-4 sm:mt-0 pointer-events-none select-none z-10">
+            <span className="jr-handwritten text-white/90 text-[clamp(13px,3vw,15px)] sm:text-[clamp(14px,1.45vw,17px)] font-bold tracking-wide rotate-6 uppercase leading-[1.02] text-center drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+              YES, I DO<br />ALL OF THEM.
             </span>
+            <svg
+              width="52"
+              height="32"
+              viewBox="0 0 56 34"
+              fill="none"
+              aria-hidden="true"
+              className="hidden sm:block text-white/85 mr-10 -mt-0.5 w-10 h-auto overflow-visible"
+            >
+              <path
+                d="M 48 4 Q 30 14 10 28"
+                pathLength="1"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                fill="none"
+                className="jr-note-draw"
+                style={{ animationDelay: '0.15s' }}
+              />
+              <path
+                d="M 20 27 L 9 29 L 13 19"
+                pathLength="1"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+                className="jr-note-draw"
+                style={{ animationDelay: '0.45s' }}
+              />
+            </svg>
           </div>
         </div>
 
@@ -60,9 +90,9 @@ export default function Skills({ data }) {
               onMouseEnter={() => soundManager.playClick()}
               className="py-7 sm:py-8 md:py-6 px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 md:items-center gap-3 md:gap-8 hover:bg-white/[0.03] transition-colors group cursor-default text-center md:text-left"
             >
-              {/* Left Column (50% on Desktop / Centered Title on Mobile) - Smaller refined font */}
+              {/* Left Column (50% on Desktop / Centered Title on Mobile) */}
               <div className="w-full text-center md:text-left">
-                <h3 className="font-display font-bold text-base sm:text-lg md:text-base lg:text-lg xl:text-xl text-white tracking-normal uppercase group-hover:text-neutral-100 transition-colors">
+                <h3 className="font-display font-extrabold text-xl sm:text-2xl tracking-wide text-white uppercase group-hover:text-neutral-100 transition-colors">
                   {item.title}
                 </h3>
               </div>

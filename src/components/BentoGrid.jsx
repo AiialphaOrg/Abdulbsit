@@ -1,7 +1,32 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { soundManager } from '../utils/audio';
+
+const INITIAL_VISIBLE = 6;
+
+const WORK_NOTES = [
+  {
+    id: 'less-explaining',
+    lines: ['LESS EXPLAINING.', 'MORE SHOWING.'],
+    posClass: '-left-2 lg:left-2 top-2 items-start',
+    rotateClass: '-rotate-6',
+    arrowClass: 'ml-10 -mt-0.5 w-10 h-auto',
+    arrowViewBox: '0 0 56 34',
+    arrowBody: 'M 8 4 Q 24 14 46 28',
+    arrowHead: 'M 36 27 L 47 29 L 43 19',
+  },
+  {
+    id: 'click-card',
+    lines: ['CLICK ANY CARD', 'FOR DETAILS.'],
+    posClass: '-right-2 lg:right-2 top-2 items-end',
+    rotateClass: 'rotate-6',
+    arrowClass: 'mr-10 -mt-0.5 w-10 h-auto',
+    arrowViewBox: '0 0 56 34',
+    arrowBody: 'M 48 4 Q 32 14 10 28',
+    arrowHead: 'M 20 27 L 9 29 L 13 19',
+  },
+];
 
 // 9 Rich Bento Project Objects for Abdulbasit's Portfolio
 export const bentoProjectsList = [
@@ -98,9 +123,46 @@ export const bentoProjectsList = [
 ];
 
 export default function BentoGrid({ data }) {
-  // Array of 9 cards with initial view of 3 cards ("Load more" reveals all 9)
-  const [visibleCount, setVisibleCount] = useState(6);
+  // Array of 9 cards with initial view of 6 cards ("See more" reveals all 9)
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
   const [selectedCard, setSelectedCard] = useState(null);
+  const [activeNoteIndex, setActiveNoteIndex] = useState(-1);
+
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (mq?.matches) {
+      setActiveNoteIndex(0);
+      return undefined;
+    }
+
+    let step = 0;
+    let timerId;
+    let cancelled = false;
+
+    const schedule = (fn, ms) => {
+      timerId = setTimeout(() => {
+        if (!cancelled) fn();
+      }, ms);
+    };
+
+    const showNext = () => {
+      setActiveNoteIndex(step);
+      step = (step + 1) % WORK_NOTES.length;
+      schedule(hideCurrent, 2800);
+    };
+
+    const hideCurrent = () => {
+      setActiveNoteIndex(-1);
+      schedule(showNext, 550);
+    };
+
+    schedule(showNext, 900);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timerId);
+    };
+  }, []);
 
   const projects = data?.bentoProjects?.length >= 9
     ? data.bentoProjects
@@ -118,7 +180,7 @@ export default function BentoGrid({ data }) {
 
   const toggleLoadMore = () => {
     soundManager.playClick();
-    setVisibleCount((prev) => (prev >= projects.length ? 3 : projects.length));
+    setVisibleCount((prev) => (prev >= projects.length ? INITIAL_VISIBLE : projects.length));
   };
 
   // Render authentic interior collage cells per project type
@@ -490,16 +552,73 @@ export default function BentoGrid({ data }) {
     }
   };
 
+  const activeNote = activeNoteIndex >= 0 ? WORK_NOTES[activeNoteIndex] : null;
+
   return (
-    <section id="work" className="py-20 sm:py-28 px-4 sm:px-6 md:px-8 border-b border-white/10 bg-black w-full max-w-full overflow-hidden">
+    <section id="work" className="py-20 sm:py-28 px-4 sm:px-6 md:px-8 bg-[#121212] w-full max-w-full overflow-hidden">
       <div className="max-w-6xl mx-auto w-full">
-        {/* Section Header matching exact reference image */}
-        <div className="text-center mb-12 sm:mb-16 max-w-3xl mx-auto px-4">
-          <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-display text-white uppercase tracking-tight leading-[0.95] text-center mb-5">
+        {/* Section Header matching condensed display system + flanking handwritten notes */}
+        <div className="relative text-center mb-12 sm:mb-16 max-w-4xl mx-auto px-4">
+          <h2 className="jr-display text-white text-center mb-6">
             <span className="block whitespace-normal sm:whitespace-nowrap">THINGS THAT</span>
             <span className="block whitespace-normal sm:whitespace-nowrap">PAID THE RENT.</span>
           </h2>
-          <p className="text-sm sm:text-base md:text-lg text-neutral-300 font-normal leading-relaxed text-center max-w-2xl mx-auto">
+
+          <AnimatePresence mode="wait">
+            {activeNote && (
+              <motion.div
+                key={activeNote.id}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.34, ease: 'easeOut' }}
+                className={`hidden md:flex flex-col absolute ${activeNote.posClass} z-20 pointer-events-none select-none`}
+              >
+                <span
+                  className={`jr-handwritten text-white/90 text-[clamp(14px,1.4vw,17px)] font-bold tracking-wide ${activeNote.rotateClass} uppercase leading-[1.02] text-center drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]`}
+                >
+                  {activeNote.lines.map((line, i) => (
+                    <React.Fragment key={i}>
+                      {line}
+                      {i < activeNote.lines.length - 1 && <br />}
+                    </React.Fragment>
+                  ))}
+                </span>
+                <svg
+                  width="56"
+                  height="34"
+                  viewBox={activeNote.arrowViewBox}
+                  fill="none"
+                  aria-hidden="true"
+                  className={`text-white/85 ${activeNote.arrowClass} overflow-visible`}
+                >
+                  <path
+                    d={activeNote.arrowBody}
+                    pathLength="1"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    fill="none"
+                    className="jr-note-draw"
+                    style={{ animationDelay: '0.1s' }}
+                  />
+                  <path
+                    d={activeNote.arrowHead}
+                    pathLength="1"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                    className="jr-note-draw"
+                    style={{ animationDelay: '0.42s' }}
+                  />
+                </svg>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <p className="text-sm sm:text-base md:text-[17px] text-neutral-300 font-normal leading-relaxed text-center max-w-xl mx-auto">
             I’ve made enough case studies to know I don’t want to read another one. So I’m using bento boxes to show you the brands I’ve designed, at a glance. Less explaining. More showing.
           </p>
         </div>
@@ -517,8 +636,8 @@ export default function BentoGrid({ data }) {
                 onClick={() => handleCardClick(project)}
                 className="w-full group cursor-pointer flex flex-col"
               >
-                {/* 1. Outer Framed Card Container with white border and zero inner padding */}
-                <div className="w-full rounded-md border-8 border-white bg-white overflow-hidden shadow-[0_15px_40px_rgba(0,0,0,0.8)] transition-transform duration-300 group-hover:scale-[1.015]">
+                {/* 1. Outer Framed Card Container with crisp 4px white border and zero inner padding */}
+                <div className="w-full rounded-md border-4 border-white bg-white overflow-hidden shadow-[0_15px_40px_rgba(0,0,0,0.8)] transition-transform duration-300 group-hover:scale-[1.015]">
                   {renderCardInterior(project)}
                 </div>
 
@@ -547,11 +666,13 @@ export default function BentoGrid({ data }) {
           </AnimatePresence>
         </div>
 
-        {/* "See more" Button matching exact reference screenshot (media_1795114275465_b31336b7.png) */}
+        {/* "See more" Button matching exact reference .jr-see-more CSS */}
         <div className="flex items-center justify-center mt-12 sm:mt-16">
           <button
+            type="button"
             onClick={toggleLoadMore}
-            className="px-16 py-3 rounded-md bg-white text-black hover:bg-neutral-200 text-sm font-bold tracking-tight transition-all duration-200 active:scale-95 cursor-pointer shadow-md"
+            aria-expanded={visibleCount >= projects.length}
+            className="w-[228px] max-w-full h-[44px] rounded-[9px] bg-white text-[#111111] hover:opacity-80 active:scale-[0.98] text-[15px] sm:text-[16px] font-bold leading-5 tracking-normal transition-all duration-200 cursor-pointer flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
           >
             {visibleCount >= projects.length ? "See less" : "See more"}
           </button>

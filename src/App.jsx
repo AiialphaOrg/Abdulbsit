@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Manifesto from './components/Manifesto';
+import HeroManifestoStage from './components/HeroManifestoStage';
 import BentoGrid from './components/BentoGrid';
 import Clients from './components/Clients';
 import Skills from './components/Skills';
@@ -39,17 +38,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-black text-white selection:bg-white selection:text-black relative">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#121212] text-white selection:bg-white selection:text-[#121212] relative">
       {/* Fixed Navigation Bar */}
       <Navbar data={data} onOpenContact={handleOpenContact} />
 
       {/* Main Content flow matching jorgerieraflores.com structure */}
-      <main id="main" className="w-full max-w-full overflow-x-hidden">
-        {/* 1. Hero / Intro with Eyes on You & Moniker */}
-        <Hero data={data} />
-
-        {/* 2. Philosophy & Anti-Case Study Manifesto */}
-        <Manifesto data={data} />
+      <main id="main" className="w-full max-w-full overflow-x-clip">
+        {/* 1 & 2. Pinned Hero -> Philosophy Depth Scroll Transition */}
+        <HeroManifestoStage data={data} />
 
         {/* 3. Things that paid the rent (Bento Grid) */}
         <BentoGrid data={data} />

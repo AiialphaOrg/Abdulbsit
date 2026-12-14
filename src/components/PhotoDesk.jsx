@@ -130,14 +130,15 @@ export default function PhotoDesk({ data }) {
   return (
     <section
       id="photo-desk"
-      className="relative py-20 sm:py-32 px-4 sm:px-8 border-b border-white/10 bg-black w-full max-w-full overflow-hidden select-none"
+      className="relative py-20 sm:py-32 px-4 sm:px-8 bg-[#121212] w-full max-w-full overflow-hidden select-none"
     >
       <div className="max-w-7xl mx-auto w-full flex flex-col items-center">
-        {/* Title matching the scale and styling of the other sections */}
+        {/* Title matching the unified condensed display system */}
         <div className="text-center mb-10 sm:mb-16 px-4">
-          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold font-display text-white uppercase tracking-tight text-center leading-[1.15] max-w-4xl mx-auto">
+          <h2 className="jr-display text-white text-center max-w-4xl mx-auto">
             <span className="block">WHAT I DO WHEN</span>
-            <span className="block">NOBODY NEEDS A VIDEO OR 3D RENDER.</span>
+            <span className="block">NOBODY NEEDS A</span>
+            <span className="block">VIDEO OR 3D RENDER.</span>
           </h2>
         </div>
 

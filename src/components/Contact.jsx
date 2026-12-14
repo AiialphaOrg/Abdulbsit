@@ -33,10 +33,10 @@ export default function Contact({ data }) {
     : `https://wa.me/?text=${whatsappPreFilled}`;
 
   return (
-    <section id="contact" className="py-20 sm:py-32 px-4 sm:px-8 border-b border-white/10 bg-neutral-950 relative overflow-hidden">
+    <section id="contact" className="py-20 sm:py-32 px-4 sm:px-8 bg-[#121212] relative overflow-hidden">
       <div className="max-w-4xl mx-auto text-center space-y-8 sm:space-y-10">
-        {/* Heading - same size as the other headings */}
-        <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-display text-white uppercase tracking-tight leading-[0.95] text-center select-none whitespace-pre-line">
+        {/* Heading - Unified condensed display typography */}
+        <h2 className="jr-display text-white text-center select-none whitespace-pre-line">
           {contact.heading}
         </h2>
 

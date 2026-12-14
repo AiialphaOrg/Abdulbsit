@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "#000000",
+        background: "#121212",
         surface: "#0c0c0c",
         "surface-card": "#141414",
         "surface-hover": "#1c1c1c",
@@ -18,7 +18,7 @@ export default {
         yellowText: "#713f12"
       },
       fontFamily: {
-        display: ['"Syne"', '"PP Neue York"', '"Clash Display"', 'sans-serif'],
+        display: ['"Barlow Condensed"', '"PP Neue York Condensed Extrabold"', 'sans-serif'],
         handwritten: ['"Caveat"', '"Reenie Beanie"', 'cursive'],
         sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
       },

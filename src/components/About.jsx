@@ -10,9 +10,9 @@ export default function About({ data }) {
   };
 
   return (
-    <section id="about" className="py-20 sm:py-32 px-4 sm:px-8 border-b border-white/10 bg-black w-full max-w-full overflow-hidden">
+    <section id="about" className="py-20 sm:py-32 px-4 sm:px-8 bg-[#121212] w-full max-w-full overflow-hidden">
       <div className="max-w-4xl mx-auto w-full text-center">
-        {/* Section Heading - Centered uppercase bold display font matching the other sections */}
+        {/* Section Heading - Unified condensed uppercase bold display font */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -20,7 +20,7 @@ export default function About({ data }) {
           transition={{ duration: 0.5 }}
           className="mb-8 sm:mb-12"
         >
-          <h2 className="text-xl sm:text-4xl md:text-5xl lg:text-5xl font-extrabold font-display text-white uppercase tracking-tight leading-[0.95] text-center">
+          <h2 className="jr-display text-white text-center">
             {about.heading || "WHO AM I?"}
           </h2>
         </motion.div>

@@ -31,7 +31,7 @@ export default function Navbar({ data }) {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 w-full max-w-full z-50 py-4 sm:py-5 bg-black/80 backdrop-blur-md select-none transition-none">
+    <header className="fixed top-0 left-0 right-0 w-full max-w-full z-50 py-4 sm:py-5 bg-transparent select-none transition-none">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between">
         
         {/* Left: Brand Name - Made slightly bigger as requested */}

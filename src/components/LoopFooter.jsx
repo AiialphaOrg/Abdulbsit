@@ -10,7 +10,7 @@ export default function LoopFooter({ data }) {
   };
 
   return (
-    <footer className="py-14 sm:py-20 px-4 sm:px-8 bg-black text-center border-t border-white/5 relative">
+    <footer className="py-14 sm:py-20 px-4 sm:px-8 bg-[#121212] text-center border-t border-white/5 relative">
       <div className="max-w-7xl mx-auto flex flex-col items-center justify-center space-y-5 sm:space-y-6">
         {/* Giant Loop Trigger */}
         <button
@@ -23,7 +23,7 @@ export default function LoopFooter({ data }) {
           <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-neutral-400 group-hover:text-white transition-colors">
             Loop &bull; Return to opening
           </span>
-          <span className="text-2xl sm:text-4xl md:text-5xl font-extrabold font-display text-white/20 group-hover:text-white/40 uppercase tracking-tight transition-colors mt-2">
+          <span className="jr-display font-display font-extrabold text-white/20 group-hover:text-white/40 uppercase transition-colors mt-2">
             {data.creator.name}
           </span>
         </button>
